@@ -1,0 +1,4 @@
+inherit_from: "configs/rgbd/multispectral/base_config.yaml"
+Dataset:
+  dataset_path: "datasets/multispectral/desk2-xyz-ic"
+  thermal_rescale: "stefan"

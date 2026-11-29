@@ -1,0 +1,4 @@
+inherit_from: "configs/rgbd/multispectral/base_config.yaml"
+Dataset:
+  dataset_path: "datasets/multispectral/desk1-halfsphere"
+  thermal_rescale: "original"
