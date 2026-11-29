@@ -40,7 +40,7 @@
 | | Module | What it does |
 |---|---|---|
 | 🌡️ | **Stefan-Boltzmann rescaling** | Converts raw thermal counts to emitted radiance ($T^4$) before normalization, so image intensity follows the radiometric signal. |
-| 🎯 | **GE-KLT tracking** | Matches rendered and observed edges with KLT under distance and gradient-direction constraints, then minimizes a point-to-line reprojection error together with depth. |
+| 🎯 | **GE-KLT tracking** | Tracks rendered edges to the observed thermal image with KLT, keeps matches that satisfy distance and gradient-direction constraints, and aligns them together with a depth loss. |
 | 🧱 | **Edge-aware smoothness** | Regularizes the thermal map in flat regions while keeping edges sharp. |
 | 🔥 | **Physics-grounded rendering** | Atmospheric transmission field (ATF) and thermal conduction module (TCM) from [Thermal3D-GS](https://github.com/mzzcdf/Thermal3DGS). |
 
