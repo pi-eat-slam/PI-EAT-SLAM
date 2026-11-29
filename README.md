@@ -141,18 +141,12 @@ Results are saved in `results/<sequence>_<thermal_rescale>/<date-time>/`:
 
 | Parameter | Default | Description |
 |---|---|---|
-| `lambda_edge` | 0.003 | Weight of the GE-KLT term in the tracking loss |
-| `lambda_depth` | 1.0 | Weight of the depth term in the tracking loss |
-| `ge_klt_iters` | 25 | GE-KLT is applied in the first N tracking iterations of each frame |
-| `ge_klt_rematch` | 10 | Edge re-matching interval (iterations) |
-| `ge_klt_min_inliers` | 100 | Frames with fewer matched edges are tracked with depth only |
-| `ge_klt_kernel_scale` | 2.0 | Cauchy kernel scale of the edge residual (pixels) |
-| `ge_klt_anchor_win` | 5 | Window for the depth of a matched edge (pixels) |
-| `ge_klt_opacity_win`, `ge_klt_opacity_th` | 9, 0.9 | Rejects edges at map borders and holes |
-| `ge_klt_depth_check` | 0.05 | Maximum rendered vs. observed depth gap of a match (meters) |
-| `pose_grad_clip` | 0.5 | Gradient norm clipping of the pose update |
+| `lambda_edge` | 0.003 | Weight of the GE-KLT loss in tracking |
+| `lambda_depth` | 1.0 | Weight of the depth loss in tracking |
 | `esmooth_weight` | 0.1 | Weight of the edge-aware smoothness loss in mapping |
-| `atf_lr`, `atf_reg` | 1e-4, 1.0 | Learning rate and regularization of the online ATF |
+| `atf_lr`, `atf_reg` | 1e-4, 1.0 | Learning rate and regularization of the ATF |
+
+The remaining parameters are listed in `configs/rgbd/multispectral/base_config.yaml`.
 </details>
 
 ## 🙏 Acknowledgements
