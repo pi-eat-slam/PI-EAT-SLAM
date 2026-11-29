@@ -1,11 +1,11 @@
 import json
 import os
 
-import evo
 import numpy as np
 import torch
 from evo.core import metrics, trajectory
 from evo.core.trajectory import PosePath3D
+from evo.tools import plot
 from matplotlib import pyplot as plt
 from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity
 
@@ -48,12 +48,12 @@ def eval_ate(frames, kf_ids, save_dir, iterations, final=False, monocular=False)
     # Trajectory plot with the first estimated pose aligned to the first ground-truth pose.
     T_align = np.linalg.inv(traj_est.poses_se3[0]) @ traj_ref.poses_se3[0]
     traj_plot = PosePath3D(poses_se3=np.array([T_align @ p for p in traj_est.poses_se3]))
-    plot_mode = evo.tools.plot.PlotMode.xy
+    plot_mode = plot.PlotMode.xy
     fig = plt.figure()
-    ax = evo.tools.plot.prepare_axis(fig, plot_mode)
+    ax = plot.prepare_axis(fig, plot_mode)
     ax.set_title(f"ATE RMSE: {ate:.4f} m")
-    evo.tools.plot.traj(ax, plot_mode, traj_ref, "--", "gray", "gt")
-    evo.tools.plot.traj_colormap(
+    plot.traj(ax, plot_mode, traj_ref, "--", "gray", "gt")
+    plot.traj_colormap(
         ax, traj_plot, ate_metric.error, plot_mode, min_map=stats["min"], max_map=stats["max"]
     )
     ax.legend()
