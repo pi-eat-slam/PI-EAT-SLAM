@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://pi-eat-slam.github.io/"><img src="https://img.shields.io/badge/Project-Page-4385f4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="https://pi-eat-slam.github.io/paper.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Paper"></a>
-  <a href="https://pi-eat-slam.github.io/"><img src="https://img.shields.io/badge/Video-YouTube-ff0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Video"></a>
+  <a href="https://youtu.be/yB82EfjLMZ4"><img src="https://img.shields.io/badge/Video-YouTube-ff0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Video"></a>
 </p>
 
 <p align="center">
