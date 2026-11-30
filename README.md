@@ -117,7 +117,7 @@ with your `dataset_path` and camera `Calibration` (intrinsics, distortion, `dept
 > For another thermal camera, change this line to the raw-to-temperature formula provided by the camera manufacturer
 > so that `t` is the absolute temperature in Kelvin. For example, if one raw count is 0.01 K (a raw value of 30015 is 300.15 K),
 > use `t = raw.astype(np.float32) * 0.01`.
-> Stefan-Boltzmann rescaling depends on absolute temperature; `minmax` and `original` use the raw values directly and need no change.
+> Only Stefan-Boltzmann rescaling depends on absolute temperature. `minmax` and `original` use the raw values directly and need no change.
 
 ## 🚀 Running
 

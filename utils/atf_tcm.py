@@ -104,7 +104,7 @@ def load_tcm(path=TCM_WEIGHTS):
 
 
 def atf_exponent(atf, xyz, fid):
-    """(mu_abs + mu_sca) * d of every Gaussian at normalized time fid; the attenuation is its exp."""
+    """(mu_abs + mu_sca) * d of every Gaussian at normalized time fid. The attenuation is its exp."""
     mu_abs, mu_sca, d = atf(xyz, fid.unsqueeze(0).expand(xyz.shape[0], -1))
     return (mu_abs + mu_sca) * d
 

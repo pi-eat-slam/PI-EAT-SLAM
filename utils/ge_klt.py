@@ -184,7 +184,7 @@ def ge_klt_loss(cfg, render_image, depth, opacity, viewpoint, tracking_itr):
     """Point-to-line reprojection loss of matched edges (Cauchy kernel).
 
     Edges are re-matched every `ge_klt_rematch` iterations and only used during the first
-    `ge_klt_iters` iterations of each frame; the depth term refines the pose afterwards.
+    `ge_klt_iters` iterations of each frame. The depth term refines the pose afterwards.
     `render_image()` returns the rendered thermal image and is only called when re-matching.
     """
     if tracking_itr >= cfg["ge_klt_iters"]:

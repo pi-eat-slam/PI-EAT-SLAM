@@ -381,7 +381,7 @@ class BackEnd(mp.Process):
         self.frontend_queue.put(msg)
 
     def setup_atf_tcm(self):
-        # The pretrained ATF trunk is adapted online; its heads start at zero so the
+        # The pretrained ATF trunk is adapted online. Its heads start at zero so the
         # attenuation starts at exp(0) = 1. The TCM stays frozen.
         self.tcm = load_tcm()
         self.atf = load_atf()
