@@ -107,7 +107,12 @@ Ten sequences are configured in `configs/rgbd/multispectral/`:
 
 Use the same layout and create a config that inherits from `configs/rgbd/multispectral/base_config.yaml`
 with your `dataset_path` and camera `Calibration` (intrinsics, distortion, `depth_scale`).
-Thermal cameras with another raw encoding need their own conversion in `utils/thermal_preprocess.py`.
+
+> [!IMPORTANT]
+> The conversion from raw counts to temperature is camera specific, and the code uses the Optris PI formula above.
+> Stefan-Boltzmann rescaling works on absolute temperature, so for another camera replace this formula in
+> `stefan_boltzmann()` (`utils/thermal_preprocess.py`) with the raw-to-temperature conversion provided by the manufacturer.
+> `minmax` and `original` use the raw values directly and need no change.
 
 ## 🚀 Running
 

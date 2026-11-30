@@ -1,6 +1,8 @@
 """Conversion of raw 16-bit thermal frames to 8-bit SLAM input.
 
-Raw frames store temperature as uint16 counts, T[degC] = value / 10 - 100.
+Raw frames store temperature as uint16 counts, T[degC] = value / 10 - 100 (Optris PI).
+For another camera, replace this conversion in stefan_boltzmann() with the raw-to-temperature
+formula of its manufacturer.
 
   stefan    Stefan-Boltzmann rescaling (ours): temperature is mapped to emitted radiance (T^4)
             before per-frame normalization, so the intensity is proportional to the radiometric signal.
@@ -10,18 +12,9 @@ Raw frames store temperature as uint16 counts, T[degC] = value / 10 - 100.
 """
 import numpy as np
 
-SATURATION_COUNT = 35000
-
 
 def stefan_boltzmann(raw):
-    img = raw.copy()
-    if img.max() >= SATURATION_COUNT:
-        # Clip saturated hot spots to the 1st-99th percentile range.
-        values = np.sort(img.reshape(-1))
-        lower = values[round(len(values) * 0.01)]
-        upper = values[round(len(values) * 0.99) - 1]
-        img = np.clip(img, lower, upper)
-    t = img.astype(np.float32) / 10.0 - 100.0 + 273.15
+    t = raw.astype(np.float32) / 10.0 - 100.0 + 273.15  # Optris PI counts -> Kelvin
     t_min, t_max = t.min(), t.max()
     if t_max == t_min:
         return np.zeros(raw.shape, dtype=np.uint8)
