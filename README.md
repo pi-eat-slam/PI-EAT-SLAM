@@ -109,10 +109,14 @@ Use the same layout and create a config that inherits from `configs/rgbd/multisp
 with your `dataset_path` and camera `Calibration` (intrinsics, distortion, `depth_scale`).
 
 > [!IMPORTANT]
-> The conversion from raw counts to temperature is camera specific, and the code uses the Optris PI formula above.
-> Stefan-Boltzmann rescaling works on absolute temperature, so for another camera replace this formula in
-> `stefan_boltzmann()` (`utils/thermal_preprocess.py`) with the raw-to-temperature conversion provided by the manufacturer.
-> `minmax` and `original` use the raw values directly and need no change.
+> The raw-to-temperature conversion is camera specific. The code uses the Optris PI formula in
+> [line 17 of `utils/thermal_preprocess.py`](https://github.com/pi-eat-slam/PI-EAT-SLAM/blob/main/utils/thermal_preprocess.py#L17):
+> ```python
+> t = raw.astype(np.float32) / 10.0 - 100.0 + 273.15  # Optris PI counts -> Kelvin
+> ```
+> For another thermal camera, change this line to the raw-to-temperature formula provided by the camera manufacturer,
+> so that `t` is the absolute temperature in Kelvin (e.g. `t = raw.astype(np.float32) / 100.0` for a camera that stores 0.01 K per count).
+> Stefan-Boltzmann rescaling depends on absolute temperature; `minmax` and `original` use the raw values directly and need no change.
 
 ## 🚀 Running
 
