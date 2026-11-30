@@ -1,4 +1,5 @@
-import numpy as np
+import weakref
+
 import torch
 
 from utils.atf_tcm import apply_tcm
@@ -27,10 +28,23 @@ def pieat_config(config):
     return {**PIEAT_DEFAULTS, **(config.get("PIEAT") or {})}
 
 
+_gt_depth_cache = {}
+
+
+def get_gt_depth(viewpoint, device):
+    """Ground-truth depth [1, H, W] of a frame, uploaded to the GPU once and freed with the frame."""
+    depth = viewpoint.depth
+    key = id(depth)
+    if key not in _gt_depth_cache:
+        _gt_depth_cache[key] = torch.from_numpy(depth).to(dtype=torch.float32, device=device)[None]
+        weakref.finalize(depth, _gt_depth_cache.pop, key, None)
+    return _gt_depth_cache[key]
+
+
 def clahe_gray(image):
-    gray = (image.detach().mean(dim=0).clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)
+    gray = (image.detach().mean(dim=0).clamp(0, 1) * 255).to(torch.uint8).cpu().numpy()
     out = get_clahe().apply(gray)
-    return torch.from_numpy(out).to(device=image.device, dtype=image.dtype)[None] / 255.0
+    return torch.from_numpy(out).to(image.device).to(image.dtype)[None] / 255.0
 
 
 def edge_aware_smoothness_loss(image, edge_weight=8.0, edge_threshold=0.1):
@@ -52,11 +66,14 @@ def edge_aware_smoothness_loss(image, edge_weight=8.0, edge_threshold=0.1):
 
 def get_loss_tracking(config, image, depth, opacity, viewpoint, tracking_itr, tcm=None):
     cfg = pieat_config(config)
-    image_ab = torch.exp(viewpoint.exposure_a) * image + viewpoint.exposure_b
-    edge = ge_klt_loss(cfg, apply_tcm(image_ab, tcm), depth, opacity, viewpoint, tracking_itr)
+
+    def edge_image():
+        return apply_tcm(torch.exp(viewpoint.exposure_a) * image + viewpoint.exposure_b, tcm)
+
+    edge = ge_klt_loss(cfg, edge_image, depth, opacity, viewpoint, tracking_itr)
     loss = torch.zeros((), device=image.device) if edge is None else cfg["lambda_edge"] * edge
     if not config["Training"]["monocular"]:
-        gt_depth = torch.from_numpy(viewpoint.depth).to(dtype=torch.float32, device=image.device)[None]
+        gt_depth = get_gt_depth(viewpoint, image.device)
         mask = (gt_depth > 0.01).view(*depth.shape) * (opacity > 0.95).view(*depth.shape)
         loss = loss + cfg["lambda_depth"] * torch.abs(depth * mask - gt_depth * mask).mean()
     return loss
@@ -75,7 +92,7 @@ def get_loss_mapping(config, image, depth, viewpoint, tcm=None, initialization=F
         return l1_rgb + smooth
 
     alpha = config["Training"].get("alpha", 0.95)
-    gt_depth = torch.from_numpy(viewpoint.depth).to(dtype=torch.float32, device=image.device)[None]
+    gt_depth = get_gt_depth(viewpoint, image.device)
     depth_pixel_mask = (gt_depth > 0.01).view(*depth.shape)
     l1_depth = torch.abs(depth * depth_pixel_mask - gt_depth * depth_pixel_mask).mean()
     return alpha * l1_rgb + (1 - alpha) * l1_depth + smooth

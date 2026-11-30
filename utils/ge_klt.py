@@ -180,17 +180,18 @@ def reprojection_loss(cfg, anchors, viewpoint):
     return (0.5 * c * c * torch.log1p((r / c) ** 2)).mean()
 
 
-def ge_klt_loss(cfg, rendered, depth, opacity, viewpoint, tracking_itr):
+def ge_klt_loss(cfg, render_image, depth, opacity, viewpoint, tracking_itr):
     """Point-to-line reprojection loss of matched edges (Cauchy kernel).
 
     Edges are re-matched every `ge_klt_rematch` iterations and only used during the first
     `ge_klt_iters` iterations of each frame; the depth term refines the pose afterwards.
+    `render_image()` returns the rendered thermal image and is only called when re-matching.
     """
     if tracking_itr >= cfg["ge_klt_iters"]:
         return None
     if tracking_itr % cfg["ge_klt_rematch"] == 0:
         with torch.no_grad():
-            _anchors["value"] = build_anchors(cfg, rendered.detach(), depth, opacity, viewpoint)
+            _anchors["value"] = build_anchors(cfg, render_image(), depth, opacity, viewpoint)
     anchors = _anchors.get("value")
     if anchors is None:
         return None
