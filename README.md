@@ -115,7 +115,8 @@ with your `dataset_path` and camera `Calibration` (intrinsics, distortion, `dept
 > t = raw.astype(np.float32) / 10.0 - 100.0 + 273.15  # Optris PI counts -> Kelvin
 > ```
 > For another thermal camera, change this line to the raw-to-temperature formula provided by the camera manufacturer,
-> so that `t` is the absolute temperature in Kelvin (e.g. `t = raw.astype(np.float32) / 100.0` for a camera that stores 0.01 K per count).
+> so that `t` is the absolute temperature in Kelvin (e.g. if one raw count is 0.01 K, so that a raw value of 30015 means 300.15 K,
+> use `t = raw.astype(np.float32) * 0.01`).
 > Stefan-Boltzmann rescaling depends on absolute temperature; `minmax` and `original` use the raw values directly and need no change.
 
 ## 🚀 Running
